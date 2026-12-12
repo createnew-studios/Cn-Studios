@@ -18,10 +18,10 @@ export default function Home() {
       <div className="relative z-10">
         <TopBar />
         <HeroSection id="home"/>
-        <ServiceSection id="services"/>
-        <BenefitsSection id="benefits"/>
-        <ProcessSection id="approach"/>
-        <SkillsComponent id="skills"/>
+        {/* <ServiceSection id="services"/> */}
+        {/* <BenefitsSection id="benefits"/> */}
+        {/* <ProcessSection id="approach"/> */}
+        {/* <SkillsComponent id="skills"/> */}
         <ProjectsSection id="projects"/>
         <TestimonialsSection id="testimonials"/>
         <ContactForm id="contact"/>
