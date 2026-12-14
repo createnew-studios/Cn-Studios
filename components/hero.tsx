@@ -9,13 +9,11 @@ gsap.registerPlugin(ScrollTrigger);
 
 const inter = Inter({ subsets: ["latin"], display: "swap" });
 
-const VIDEO_ID = "XTp5jaRU3Ws";
-
-// https://youtu.be/XTp5jaRU3Ws?t=21
+const VIDEO_ID = "wYlIIqKtxz8";
 
 const EMBED_SRC =
   `https://www.youtube.com/embed/${VIDEO_ID}` +
-  `?autoplay=1&mute=0&loop=1&playlist=${VIDEO_ID}&controls=1&playsinline=1` +
+  `?autoplay=1&mute=1&loop=1&playlist=${VIDEO_ID}&controls=1&playsinline=1` +
   `&enablejsapi=1&modestbranding=1&rel=0&iv_load_policy=3`;
 
 const TITLE_SIZE = "clamp(2.4rem, 11.5vw, 17rem)";
@@ -23,7 +21,9 @@ const TITLE_SIZE = "clamp(2.4rem, 11.5vw, 17rem)";
 // Video box: always 16:9, centred, with breathing room on every side
 const BOX_WIDTH = "min(calc(100vw - 1.5rem), calc((100svh - 1.5rem) * 16 / 9))";
 
-export default function KaciSmithHero() {
+type HeroProps = { id?: string };
+
+export default function KaciSmithHero({ id }: HeroProps) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
   const iframeRef = useRef<HTMLIFrameElement>(null);
@@ -108,7 +108,7 @@ export default function KaciSmithHero() {
   }, []);
 
   return (
-    <main className={`${inter.className} overflow-x-clip bg-[#0f0f0f] text-white antialiased`}>
+    <section id={id} className={`${inter.className} overflow-x-clip bg-[#0f0f0f] text-white antialiased`}>
       {/* Hero: tall runway with a sticky 100svh stage inside */}
       <div ref={wrapRef} className="relative h-[400svh]">
         <div className="sticky top-0 h-[100svh] w-full overflow-hidden bg-[#0f0f0f]">
@@ -136,9 +136,9 @@ export default function KaciSmithHero() {
             <h1
               ref={titleRef}
               className="whitespace-nowrap font-medium uppercase leading-none tracking-[-0.045em] will-change-[filter]"
-              style={{ fontSize: 100 }}
+              style={{ fontSize: TITLE_SIZE }}
             >
-              Create New
+              Kaci Smith
             </h1>
             <p
               ref={tagRef}
@@ -161,6 +161,6 @@ export default function KaciSmithHero() {
           Your next section goes here
         </p>
       </section>
-    </main>
+    </section>
   );
 }
