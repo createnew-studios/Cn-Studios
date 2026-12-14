@@ -18,8 +18,8 @@ const EMBED_SRC =
 
 const TITLE_SIZE = "clamp(2.4rem, 11.5vw, 17rem)";
 
-// Video box: always 16:9, centred, with breathing room on every side
-const BOX_WIDTH = "min(calc(100vw - 1.5rem), calc((100svh - 1.5rem) * 16 / 9))";
+const BOX_WIDTH = "calc(100vw - 8rem)";
+const BOX_HEIGHT = "calc(100svh - 10rem)";
 
 type HeroProps = { id?: string };
 
@@ -116,14 +116,14 @@ export default function KaciSmithHero({ id }: HeroProps) {
           <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center">
             <div
               ref={boxRef}
-              className="pointer-events-auto aspect-video overflow-hidden rounded-xl bg-black shadow-2xl will-change-transform sm:rounded-2xl"
-              style={{ width: BOX_WIDTH, transform: "translateY(100vh)" }}
+              className="pointer-events-auto overflow-hidden bg-black shadow-2xl will-change-transform"
+              style={{ width: BOX_WIDTH, height: BOX_HEIGHT, transform: "translateY(100vh)" }}
             >
               <iframe
                 ref={iframeRef}
                 title="Kaci Smith 2026 showreel"
                 src={EMBED_SRC}
-                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                allow="autoplay; encrypted-media; picture-in-picture; fullscreen; muted;"
                 allowFullScreen
                 className="h-full w-full border-0"
               />
@@ -138,7 +138,7 @@ export default function KaciSmithHero({ id }: HeroProps) {
               className="whitespace-nowrap font-medium uppercase leading-none tracking-[-0.045em] will-change-[filter]"
               style={{ fontSize: TITLE_SIZE }}
             >
-              Kaci Smith
+              Create New
             </h1>
             <p
               ref={tagRef}
@@ -154,13 +154,6 @@ export default function KaciSmithHero({ id }: HeroProps) {
           </div>
         </div>
       </div>
-
-      {/* Everything after the hero: replace with your own sections */}
-      <section className="relative z-30 flex min-h-[100svh] items-center justify-center bg-[#0f0f0f] px-6">
-        <p className="text-sm uppercase tracking-widest text-white/50">
-          Your next section goes here
-        </p>
-      </section>
     </section>
   );
 }
