@@ -1,139 +1,166 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
+import { Inter } from "next/font/google";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-export default function HeroSection({ id }: { id: string }) {
-  const [isVisible, setIsVisible] = useState(true);
+gsap.registerPlugin(ScrollTrigger);
 
+const inter = Inter({ subsets: ["latin"], display: "swap" });
+
+const VIDEO_ID = "XTp5jaRU3Ws";
+
+// https://youtu.be/XTp5jaRU3Ws?t=21
+
+const EMBED_SRC =
+  `https://www.youtube.com/embed/${VIDEO_ID}` +
+  `?autoplay=1&mute=0&loop=1&playlist=${VIDEO_ID}&controls=1&playsinline=1` +
+  `&enablejsapi=1&modestbranding=1&rel=0&iv_load_policy=3`;
+
+const TITLE_SIZE = "clamp(2.4rem, 11.5vw, 17rem)";
+
+// Video box: always 16:9, centred, with breathing room on every side
+const BOX_WIDTH = "min(calc(100vw - 1.5rem), calc((100svh - 1.5rem) * 16 / 9))";
+
+export default function KaciSmithHero() {
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const boxRef = useRef<HTMLDivElement>(null);
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+  const groupRef = useRef<HTMLDivElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const tagRef = useRef<HTMLParagraphElement>(null);
+
+  // Unmute on the first real user gesture (browsers won't allow it earlier)
   useEffect(() => {
-    const interval = setInterval(() => {
-      setIsVisible((prev) => !prev);
-    }, 2000); // Toggle every 2 seconds
+    const unmute = () => {
+      const win = iframeRef.current?.contentWindow;
+      if (!win) return;
+      const send = (func: string, args: unknown[] = []) =>
+        win.postMessage(JSON.stringify({ event: "command", func, args }), "*");
+      send("unMute");
+      send("setVolume", [100]);
+      send("playVideo");
+      ["pointerdown", "keydown", "touchend"].forEach((e) =>
+        window.removeEventListener(e, unmute)
+      );
+    };
+    ["pointerdown", "keydown", "touchend"].forEach((e) =>
+      window.addEventListener(e, unmute, { passive: true })
+    );
+    return () =>
+      ["pointerdown", "keydown", "touchend"].forEach((e) =>
+        window.removeEventListener(e, unmute)
+      );
+  }, []);
 
-    return () => clearInterval(interval);
+  useLayoutEffect(() => {
+    ScrollTrigger.config({ ignoreMobileResize: true });
+
+    const prevBg = document.documentElement.style.background;
+    document.documentElement.style.background = "#0f0f0f";
+    document.body.style.background = "#0f0f0f";
+
+    const ctx = gsap.context(() => {
+      const mm = gsap.matchMedia();
+
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.set([titleRef.current, tagRef.current], {
+          filter: "blur(0px)",
+          force3D: true,
+        });
+
+        const tl = gsap.timeline({
+          defaults: { ease: "none" },
+          scrollTrigger: {
+            trigger: wrapRef.current,
+            start: "top top",
+            end: "bottom bottom",
+            scrub: 1.2,
+            invalidateOnRefresh: true,
+          },
+        });
+
+        // Video travels up from below the screen into the centre
+        tl.fromTo(
+          boxRef.current,
+          { y: () => window.innerHeight, force3D: true },
+          { y: 0, ease: "power2.inOut", duration: 0.8 },
+          0
+        )
+          // Text stays centred but shrinks and blurs as the video covers it
+          .to(groupRef.current, { scale: 0.5, ease: "power1.inOut", duration: 0.8 }, 0)
+          .to(titleRef.current, { filter: "blur(28px)", ease: "power1.in", duration: 0.8 }, 0)
+          .to(tagRef.current, { filter: "blur(18px)", autoAlpha: 0, duration: 0.3 }, 0)
+          .to({}, { duration: 0.2 }, 0.8); // hold
+      });
+
+      mm.add("(prefers-reduced-motion: reduce)", () => {
+        gsap.set(titleRef.current, { filter: "blur(10px)" });
+        gsap.set(tagRef.current, { autoAlpha: 0 });
+      });
+    }, wrapRef);
+
+    return () => {
+      ctx.revert();
+      document.documentElement.style.background = prevBg;
+    };
   }, []);
 
   return (
-    <div
-      id={id}
-      className="min-h-fit mclaren-font text-white flex flex-col items-center justify-center pt-44 text-center px-4 sm:px-6 lg:px-8"
-    >
-      {/* Avatar + Tagline */}
-      <div className="flex flex-col lg:flex-row gap-8 lg:gap-24 items-center">
-        <div className="relative mb-8 avatar-glow">
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
-          >
-            <img
-              src="/Arrow.png"
-              alt="arrow"
-              className="hidden lg:block absolute -top-20 left-48 transform -translate-x-1/2"
-            />
-          </motion.div>
-          <div className="flex justify-center relative w-70 h-70">
-            <div className="w-full h-full rounded-full overflow-hidden relative">
-              <img
-                src="/background.jpeg"
-                alt="Background"
-                className="w-full h-full rounded-full"
-                style={{ zIndex: 1 }}
-              />
-              <motion.img
-                src="/CN LOGO.png"
-                alt="Javed Akhtar"
-                className="rounded-full absolute inset-0 w-full h-full mt-3"
-                initial={{ y: 80, scale: 0.9 }}
-                animate={{ y: 0, scale: 1 }}
-                transition={{ type: "spring", stiffness: 80, damping: 25 }}
-                style={{ zIndex: 2 }}
+    <main className={`${inter.className} overflow-x-clip bg-[#0f0f0f] text-white antialiased`}>
+      {/* Hero: tall runway with a sticky 100svh stage inside */}
+      <div ref={wrapRef} className="relative h-[400svh]">
+        <div className="sticky top-0 h-[100svh] w-full overflow-hidden bg-[#0f0f0f]">
+          {/* Layer 2 (top): video rises from the bottom and covers the text */}
+          <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center">
+            <div
+              ref={boxRef}
+              className="pointer-events-auto aspect-video overflow-hidden rounded-xl bg-black shadow-2xl will-change-transform sm:rounded-2xl"
+              style={{ width: BOX_WIDTH, transform: "translateY(100vh)" }}
+            >
+              <iframe
+                ref={iframeRef}
+                title="Kaci Smith 2026 showreel"
+                src={EMBED_SRC}
+                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                allowFullScreen
+                className="h-full w-full border-0"
               />
             </div>
-            <div
-              className="absolute inset-0 w-full h-full rounded-full border-4 pointer-events-none"
-              style={{ zIndex: 3 }}
-            />
           </div>
-          <motion.div
-            className="absolute -top-14 lg:left-90 left-1/2 transform -translate-x-1/2 text-base sm:text-lg md:text-xl font-bold text-gray-300 whitespace-nowrap"
-            animate={{
-              y: [0, -10, 0], // smooth vertical bounce
-            }}
-            transition={{
-              duration: 2,
-              repeat: Infinity,
-              repeatType: "loop",
-              ease: "easeInOut",
-            }}
-          >
-            Hello! We are <span className="text-[#fdba80]">Create new</span>
-          </motion.div>
-        </div>
 
-        {/* Slogan */}
-        <motion.div
-          className="text-2xl sm:text-3xl text-center lg:text-left leading-snug mb-2 pt-10"
-          initial={{ opacity: 0, x: 50 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut", delay: 0.4 }}
-        >
-          <span className="text-4xl sm:text-5xl font-bold">
-            We’re Motion Graphics Artists <br/> shaping stories through motion.
-            <span className="relative inline-block">
-              <span className="text-purple-400 z-10 relative"></span>
-              <motion.span
-                className="absolute bottom-0 left-0 w-full h-1 bg-purple-400 opacity-50 rounded-full blur-sm"
-                animate={{ width: ["0%", "100%", "0%"] }}
-                transition={{
-                  duration: 2,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-              />
-            </span>
-            ...
-          </span>
-        </motion.div>
+          {/* Layer 1: typography, stationary in the centre, sits behind the video */}
+          <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center px-4 text-center">
+           <div ref={groupRef} className="absolute inset-0 flex items-center justify-center will-change-transform">
+            <h1
+              ref={titleRef}
+              className="whitespace-nowrap font-medium uppercase leading-none tracking-[-0.045em] will-change-[filter]"
+              style={{ fontSize: 100 }}
+            >
+              Create New
+            </h1>
+            <p
+              ref={tagRef}
+              className="absolute left-0 right-0 font-medium uppercase tracking-tight will-change-[filter]"
+              style={{
+                fontSize: "clamp(0.6rem, 1.3vw, 1.1rem)",
+                top: `calc(50% + ${TITLE_SIZE} * 0.5 + 1.25rem)`,
+              }}
+            >
+              Motion. Storytelling. Creative Leadership.
+            </p>
+           </div>
+          </div>
+        </div>
       </div>
 
-      {/* Title */}
-      <motion.div
-        className="text-center lg:text-left w-full max-w-4xl px-10 pt-16"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, ease: "easeOut", delay: 0.8 }}
-      >
-        <h1 className="text-3xl sm:text-4xl font-bold mb-2">
-          A{" "}
-          <motion.span
-            className="text-[#fdba80]"
-            animate={{
-              textShadow: [
-                "0 0 8px rgba(168, 85, 247, 0)",
-                "0 0 8px rgba(168, 85, 247, 0.5)",
-                "0 0 8px rgba(168, 85, 247, 0)",
-              ],
-            }}
-            transition={{
-              duration: 3,
-              repeat: Infinity,
-            }}
-          >
-            Creative duo
-          </motion.span>
-        </h1>
-
-        <motion.p
-          className="max-w-2xl text-lg sm:text-xl text-gray-300 py-4 mx-auto lg:mx-0"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, ease: "easeOut", delay: 1 }}
-        >
-          We’re Create New — a two-person creative team creating maps, real estate visuals, and explainer videos for YouTube.We make pixels move to turn complex information into visuals that are easy to understand and hard to ignore. From storytelling to motion, every frame is designed to add clarity and impact.
-        </motion.p>
-      </motion.div>
-    </div>
+      {/* Everything after the hero: replace with your own sections */}
+      <section className="relative z-30 flex min-h-[100svh] items-center justify-center bg-[#0f0f0f] px-6">
+        <p className="text-sm uppercase tracking-widest text-white/50">
+          Your next section goes here
+        </p>
+      </section>
+    </main>
   );
 }
