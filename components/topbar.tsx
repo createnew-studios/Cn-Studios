@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
+import AnimatedButton from "./animatedButton";
 
 export default function TopBar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -93,18 +94,7 @@ export default function TopBar() {
         </div>
 
         {/* Chat Button - Desktop */}
-        <button
-          onClick={() => scrollToSection("contact")}
-          className="hidden md:inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#FFD3AE] text-[#071E23] text-sm font-medium hover:bg-[#F4EFE6] transition-all duration-300 group"
-        >
-          Chat with us
-
-          <ArrowUpRight
-            size={16}
-            className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
-          />
-        </button>
-
+        <AnimatedButton text="Chat with us" />
         {/* Mobile Menu Toggle */}
         <button
           onClick={() => setMenuOpen(!menuOpen)}
@@ -134,14 +124,7 @@ export default function TopBar() {
             </div>
 
             {/* Mobile Chat Button */}
-            <button
-              onClick={() => scrollToSection("contact")}
-              className="mt-4 flex items-center justify-center gap-2 w-full px-5 py-3 rounded-full bg-[#FFD3AE] text-[#071E23] font-medium"
-            >
-              Chat with us
-              <ArrowUpRight size={17} />
-            </button>
-
+            <AnimatedButton text="Chat with us" />
           </div>
         )}
 
