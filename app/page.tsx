@@ -11,6 +11,7 @@ import SkillsComponent from "@/components/skillsSection";
 import TestimonialsSection from "@/components/videoShowcase";
 import TopBar from "@/components/topbar";
 import VideoShowcase from "@/components/videoShowcase";
+import AboutOwners from "@/components/aboutUs";
 
 export default function Home() {
   return (
@@ -25,7 +26,8 @@ export default function Home() {
         {/* <ProcessSection id="approach"/> */}
         {/* <SkillsComponent id="skills"/> */}
         {/* <ProjectsSection id="projects"/> */}
-        {/* <ContactForm id="contact"/> */}
+        <AboutOwners />
+        <ContactForm id="contact"/>
         {/* <CallToAction id="cta"/> */}
         <Footer />
       </div>
