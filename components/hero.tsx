@@ -16,11 +16,7 @@ const EMBED_SRC =
   `?autoplay=1&mute=1&loop=1&playlist=${VIDEO_ID}&controls=1&playsinline=1` +
   `&enablejsapi=1&modestbranding=1&rel=0&iv_load_policy=3`;
 
-/**
- * COLOUR THEME
- *  Background #071E23 · Surface #10343A · Text #F4EFE6 · Accent #FFD3AE · Muted #A9C0BB
- *  (Tailwind arbitrary values below, e.g. bg-[#071E23]. Search and replace to change.)
- */
+
 const TITLE_SIZE = "clamp(2.4rem, 11.5vw, 17rem)";
 
 /**

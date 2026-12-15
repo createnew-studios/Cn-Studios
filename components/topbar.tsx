@@ -1,182 +1,151 @@
+
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { usePathname } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
-import AnimatedButton from "./animatedButton";
-
-// Animation variants
-const menuVariants = {
-  open: {
-    opacity: 1,
-    height: "auto",
-    transition: {
-      staggerChildren: 0.1,
-      delayChildren: 0.2,
-      when: "beforeChildren",
-    },
-  },
-  closed: {
-    opacity: 0,
-    height: 0,
-    transition: {
-      staggerChildren: 0.05,
-      staggerDirection: -1,
-      when: "afterChildren",
-    },
-  },
-};
-
-const menuItemVariants = {
-  open: { opacity: 1, y: 0 },
-  closed: { opacity: 0, y: -20 },
-};
-
-const navItemVariants = {
-  hover: { scale: 1.05, backgroundColor: "rgba(30, 41, 59, 0.5)" },
-  tap: { scale: 0.95 },
-};
+import { Menu, X, ArrowUpRight } from "lucide-react";
+import Link from "next/link";
+import Image from "next/image";
 
 export default function TopBar() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 600);
-    };
+  const navLinks = [
+    { name: "Home", href: "/#home" },
+    { name: "Works", href: "/works" },
+    { name: "Contact", href: "/#contact" },
+  ];
 
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen);
-  };
-
+  // Original working scroll functionality
   const scrollToSection = (sectionId: string) => {
+    setMenuOpen(false);
+
     if (pathname !== "/") {
       window.location.href = `/#${sectionId}`;
       return;
     }
 
     const section = document.getElementById(sectionId);
+
     if (section) {
-      setIsMenuOpen(false);
       window.scrollTo({
         top: section.offsetTop - 10,
         behavior: "smooth",
       });
-      window.history.pushState(null, "", `#${sectionId}`);
+
+      window.history.pushState(null, "", `/#${sectionId}`);
+    }
+  };
+
+  // Handle navigation
+  const handleNavigation = (name: string) => {
+    if (name === "Works") {
+      setMenuOpen(false);
+      window.location.href = "/works";
+      return;
+    }
+
+    if (name === "Home") {
+      scrollToSection("home");
+      return;
+    }
+
+    if (name === "Contact") {
+      scrollToSection("contact");
     }
   };
 
   return (
-    <motion.header
-      initial={{ opacity: 0, y: -20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-      className={`fixed top-0 left-0 right-0 z-50 text-white mx-6 mt-3 md:mx-10 md:mt-4 transition-all duration-300
-        rounded-xl border border-[dba80]#f backdrop-blur-md
-        ${isScrolled ? "md:!mx-auto md:!w-fit md:!px-6" : "lg:mx-68"}
-      `}
-    >
-      {/* Main Container */}
-      <motion.div
-        layout
-        className={`flex items-center justify-between ${isScrolled ? "px-2" : "px-6"} md:py-1 py-2`}
-      >
+    <header className="fixed top-0 left-0 w-full z-50 px-4 md:px-8 pt-4">
+
+      <nav className="relative max-w-7xl mx-auto flex items-center justify-between px-5 md:px-7 py-4 rounded-2xl border border-[#A9C0BB]/15 bg-[#071E23]/90 backdrop-blur-xl">
+
         {/* Logo */}
-        <motion.div
+        <button
           onClick={() => scrollToSection("home")}
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-          className="cursor-pointer"
+          className="flex items-center"
+          aria-label="Go to homepage"
         >
-          <img src="/CnLogo2.png" alt="Logo" className="h-6 min-w-[4.5rem] min-h-[2.5rem] object-contain shrink-0 grow-0" />
-        </motion.div>
+          <Image
+            src="/CnLogo.png"
+            alt="Logo"
+            width={160}
+            height={60}
+            priority
+            className="h-8 w-auto md:h-10 object-contain"
+          />
+        </button>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex space-x-2 text-sm font-medium px-4">
-          {["home", "testimonials", "contact",].map((id) => (
-            <motion.button
-              key={id}
-              onClick={() => scrollToSection(id)}
-              variants={navItemVariants}
-              whileHover="hover"
-              whileTap="tap"
-              className="px-3 py-1 rounded-md"
+        <div className="hidden md:flex items-center gap-10 absolute left-1/2 -translate-x-1/2">
+
+          {navLinks.map((link) => (
+            <button
+              key={link.name}
+              onClick={() => handleNavigation(link.name)}
+              className="text-sm text-[#A9C0BB] hover:text-[#FFD3AE] transition-colors duration-300"
             >
-              {id.charAt(0).toUpperCase() + id.slice(1)}
-            </motion.button>
+              {link.name}
+            </button>
           ))}
-        </nav>
 
-        {/* Desktop CTA */}
-        <motion.div 
-          className="hidden pt-1 md:block"
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
+        </div>
+
+        {/* Chat Button - Desktop */}
+        <button
+          onClick={() => scrollToSection("contact")}
+          className="hidden md:inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#FFD3AE] text-[#071E23] text-sm font-medium hover:bg-[#F4EFE6] transition-all duration-300 group"
         >
-          <AnimatedButton text="Book a call" />
-        </motion.div>
+          Chat with us
 
-        {/* Mobile Menu Button */}
-        <motion.button
-          onClick={toggleMenu}
-          className="md:hidden p-1 rounded-md"
-          whileHover={{ backgroundColor: "rgba(30, 41, 59, 0.5)" }}
-          aria-label="Toggle menu"
+          <ArrowUpRight
+            size={16}
+            className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+          />
+        </button>
+
+        {/* Mobile Menu Toggle */}
+        <button
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={menuOpen}
+          className="md:hidden text-[#F4EFE6] p-2"
         >
-          <svg
-            className="w-6 h-6"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <motion.path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d={isMenuOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"}
-              initial={false}
-              animate={{ rotate: isMenuOpen ? 180 : 0 }}
-              transition={{ duration: 0.3 }}
-            />
-          </svg>
-        </motion.button>
-      </motion.div>
+          {menuOpen ? <X size={23} /> : <Menu size={23} />}
+        </button>
 
-      {/* Mobile Menu Dropdown */}
-      <AnimatePresence>
-        {isMenuOpen && (
-          <motion.div
-            initial="closed"
-            animate="open"
-            exit="closed"
-            variants={menuVariants}
-            className="md:hidden border-t border-slate-800 mt-2 pt-4 pb-6 px-4 space-y-3"
-          >
-            {["home", "testimonials", "contact"].map((id) => (
-              <motion.button
-                key={id}
-                onClick={() => scrollToSection(id)}
-                variants={menuItemVariants}
-                className="block w-full text-left px-3 py-2 rounded-md hover:bg-slate-800"
-              >
-                {id.charAt(0).toUpperCase() + id.slice(1)}
-              </motion.button>
-            ))}
-            <motion.div
-              variants={menuItemVariants}
-              className="pt-2"
+        {/* Mobile Navigation */}
+        {menuOpen && (
+          <div className="absolute top-full left-0 w-full mt-3 p-5 rounded-2xl border border-[#A9C0BB]/15 bg-[#10343A] shadow-2xl md:hidden">
+
+            <div className="flex flex-col gap-1">
+
+              {navLinks.map((link) => (
+                <button
+                  key={link.name}
+                  onClick={() => handleNavigation(link.name)}
+                  className="w-full text-left px-4 py-3 rounded-xl text-[#F4EFE6] hover:bg-[#071E23] hover:text-[#FFD3AE] transition-all duration-300"
+                >
+                  {link.name}
+                </button>
+              ))}
+
+            </div>
+
+            {/* Mobile Chat Button */}
+            <button
+              onClick={() => scrollToSection("contact")}
+              className="mt-4 flex items-center justify-center gap-2 w-full px-5 py-3 rounded-full bg-[#FFD3AE] text-[#071E23] font-medium"
             >
-              <AnimatedButton text="Book a call" />
-            </motion.div>
-          </motion.div>
+              Chat with us
+              <ArrowUpRight size={17} />
+            </button>
+
+          </div>
         )}
-      </AnimatePresence>
-    </motion.header>
+
+      </nav>
+    </header>
   );
 }

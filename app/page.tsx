@@ -13,12 +13,18 @@ import TopBar from "@/components/topbar";
 import VideoShowcase from "@/components/videoShowcase";
 import AboutOwners from "@/components/aboutUs";
 
+/**
+ * COLOUR THEME
+ *  Background #071E23 · Surface #10343A · Text #F4EFE6 · Accent #FFD3AE · Muted #A9C0BB
+ *  (Tailwind arbitrary values below, e.g. bg-[#071E23]. Search and replace to change.)
+ */
+
 export default function Home() {
   return (
     <main className="relative">
       <CursorGradient />
       <div className="relative z-10">
-        <TopBar />
+        {/* <TopBar /> */}
         <HeroSection id="home"/>
         <VideoShowcase id="testimonials"/>
         {/* <ServiceSection id="services"/> */}

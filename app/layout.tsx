@@ -4,6 +4,7 @@ import "./globals.css";
 
 import { McLaren } from "next/font/google";
 import SecurityBlocker from "@/components/securityBlocker";
+import TopBar from "@/components/topbar";
 
 const mcLaren = McLaren({
   subsets: ["latin"],
@@ -39,9 +40,10 @@ export default function RootLayout({
     <html lang="en">
       <link rel="icon" href="/favicon.ico" type="image/png" />
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased ${mcLaren.className} antialiased mclaren-font bg-[#002c2f]`}
+        className={`bg-[#071E23]`}
       >
         <SecurityBlocker />
+        <TopBar />
         {children}
       </body>
     </html>
