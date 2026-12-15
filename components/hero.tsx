@@ -16,10 +16,28 @@ const EMBED_SRC =
   `?autoplay=1&mute=1&loop=1&playlist=${VIDEO_ID}&controls=1&playsinline=1` +
   `&enablejsapi=1&modestbranding=1&rel=0&iv_load_policy=3`;
 
+/**
+ * COLOUR THEME
+ *  Background #071E23 · Surface #10343A · Text #F4EFE6 · Accent #FFD3AE · Muted #A9C0BB
+ *  (Tailwind arbitrary values below, e.g. bg-[#071E23]. Search and replace to change.)
+ */
 const TITLE_SIZE = "clamp(2.4rem, 11.5vw, 17rem)";
 
-const BOX_WIDTH = "calc(100vw - 8rem)";
-const BOX_HEIGHT = "calc(100svh - 10rem)";
+/**
+ * VIDEO FRAME SIZE PER SCREEN (edit these class strings)
+ *  - phones (< 768px):   16:9 frame, 0.75rem margin on each side
+ *  - tablets (≥ 768px):  fills the screen minus 2rem sides / 3.5rem top+bottom
+ *  - desktop (≥ 1024px): fills the screen minus 4rem sides / 5rem top+bottom
+ * Tailwind needs full class names written out, so don't build these dynamically.
+ */
+const BOX_CLASSES = [
+  // phones
+  "w-[calc(100vw-1.5rem)] aspect-video rounded-lg",
+  // tablets
+  "md:aspect-auto md:w-[calc(100vw-4rem)] md:h-[calc(100svh-7rem)] md:rounded-xl",
+  // desktop
+  "lg:w-[calc(100vw-8rem)] lg:h-[calc(100svh-10rem)]",
+].join(" ");
 
 type HeroProps = { id?: string };
 
@@ -33,6 +51,7 @@ export default function KaciSmithHero({ id }: HeroProps) {
 
   // Unmute on the first real user gesture (browsers won't allow it earlier)
   useEffect(() => {
+    const events = ["pointerdown", "keydown", "touchend"];
     const unmute = () => {
       const win = iframeRef.current?.contentWindow;
       if (!win) return;
@@ -41,25 +60,18 @@ export default function KaciSmithHero({ id }: HeroProps) {
       send("unMute");
       send("setVolume", [100]);
       send("playVideo");
-      ["pointerdown", "keydown", "touchend"].forEach((e) =>
-        window.removeEventListener(e, unmute)
-      );
+      events.forEach((e) => window.removeEventListener(e, unmute));
     };
-    ["pointerdown", "keydown", "touchend"].forEach((e) =>
-      window.addEventListener(e, unmute, { passive: true })
-    );
-    return () =>
-      ["pointerdown", "keydown", "touchend"].forEach((e) =>
-        window.removeEventListener(e, unmute)
-      );
+    events.forEach((e) => window.addEventListener(e, unmute, { passive: true }));
+    return () => events.forEach((e) => window.removeEventListener(e, unmute));
   }, []);
 
   useLayoutEffect(() => {
     ScrollTrigger.config({ ignoreMobileResize: true });
 
     const prevBg = document.documentElement.style.background;
-    document.documentElement.style.background = "#0f0f0f";
-    document.body.style.background = "#0f0f0f";
+    document.documentElement.style.background = "#071E23";
+    document.body.style.background = "#071E23";
 
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
@@ -70,6 +82,9 @@ export default function KaciSmithHero({ id }: HeroProps) {
           force3D: true,
         });
 
+        // Smaller screens: a bit less scroll distance, a slightly stronger text shrink
+        const isMobile = window.matchMedia("(max-width: 767px)").matches;
+
         const tl = gsap.timeline({
           defaults: { ease: "none" },
           scrollTrigger: {
@@ -77,7 +92,7 @@ export default function KaciSmithHero({ id }: HeroProps) {
             start: "top top",
             end: "bottom bottom",
             scrub: 1.2,
-            invalidateOnRefresh: true,
+            invalidateOnRefresh: true, // recalculates on resize / rotation
           },
         });
 
@@ -89,13 +104,14 @@ export default function KaciSmithHero({ id }: HeroProps) {
           0
         )
           // Text stays centred but shrinks and blurs as the video covers it
-          .to(groupRef.current, { scale: 0.5, ease: "power1.inOut", duration: 0.8 }, 0)
-          .to(titleRef.current, { filter: "blur(28px)", ease: "power1.in", duration: 0.8 }, 0)
-          .to(tagRef.current, { filter: "blur(18px)", autoAlpha: 0, duration: 0.3 }, 0)
-          .to({}, { duration: 0.2 }, 0.8); // hold
+          .to(groupRef.current, { scale: isMobile ? 0.6 : 0.5, ease: "power1.inOut", duration: 0.7 }, 0)
+          .to(titleRef.current, { filter: `blur(${isMobile ? 10 : 24}px)`, ease: "power1.in", duration: 0.8 }, 0)
+          .to(tagRef.current, { filter: "blur(18px)", autoAlpha: 0, duration: 0.6 }, 0)
+          .to({}, { duration: 0 }, 0); // hold
       });
 
       mm.add("(prefers-reduced-motion: reduce)", () => {
+        gsap.set(boxRef.current, { y: 0 });
         gsap.set(titleRef.current, { filter: "blur(10px)" });
         gsap.set(tagRef.current, { autoAlpha: 0 });
       });
@@ -108,22 +124,25 @@ export default function KaciSmithHero({ id }: HeroProps) {
   }, []);
 
   return (
-    <section id={id} className={`${inter.className} overflow-x-clip bg-[#0f0f0f] text-white antialiased`}>
+    <section
+      id={id}
+      className={`${inter.className} overflow-x-clip bg-[#071E23] text-[#F4EFE6] antialiased`}
+    >
       {/* Hero: tall runway with a sticky 100svh stage inside */}
-      <div ref={wrapRef} className="relative h-[400svh]">
-        <div className="sticky top-0 h-[100svh] w-full overflow-hidden bg-[#0f0f0f]">
+      <div ref={wrapRef} className="relative h-[300svh] md:h-[400svh]">
+        <div className="sticky top-0 h-[100svh] w-full overflow-hidden bg-[#071E23]">
           {/* Layer 2 (top): video rises from the bottom and covers the text */}
           <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center">
             <div
               ref={boxRef}
-              className="pointer-events-auto overflow-hidden bg-black shadow-2xl will-change-transform"
-              style={{ width: BOX_WIDTH, height: BOX_HEIGHT, transform: "translateY(100vh)" }}
+              className={`pointer-events-auto overflow-hidden bg-[#10343A] shadow-2xl ring-1 ring-[#FFD3AE]/15 will-change-transform ${BOX_CLASSES}`}
+              style={{ transform: "translateY(100vh)" }}
             >
               <iframe
                 ref={iframeRef}
                 title="Kaci Smith 2026 showreel"
                 src={EMBED_SRC}
-                allow="autoplay; encrypted-media; picture-in-picture; fullscreen; muted;"
+                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
                 allowFullScreen
                 className="h-full w-full border-0"
               />
@@ -132,25 +151,28 @@ export default function KaciSmithHero({ id }: HeroProps) {
 
           {/* Layer 1: typography, stationary in the centre, sits behind the video */}
           <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center px-4 text-center">
-           <div ref={groupRef} className="absolute inset-0 flex items-center justify-center will-change-transform">
-            <h1
-              ref={titleRef}
-              className="whitespace-nowrap font-medium uppercase leading-none tracking-[-0.045em] will-change-[filter]"
-              style={{ fontSize: TITLE_SIZE }}
+            <div
+              ref={groupRef}
+              className="absolute inset-0 flex items-center justify-center will-change-transform"
             >
-              Create New
-            </h1>
-            <p
-              ref={tagRef}
-              className="absolute left-0 right-0 font-medium uppercase tracking-tight will-change-[filter]"
-              style={{
-                fontSize: "clamp(0.6rem, 1.3vw, 1.1rem)",
-                top: `calc(50% + ${TITLE_SIZE} * 0.5 + 1.25rem)`,
-              }}
-            >
-              Motion. Storytelling. Creative Leadership.
-            </p>
-           </div>
+              <h1
+                ref={titleRef}
+                className="whitespace-nowrap font-medium uppercase leading-none tracking-[-0.045em] will-change-[filter]"
+                style={{ fontSize: "clamp(2rem, 8vw, 10rem)" }}
+              >
+                Create New
+              </h1>
+              <p
+                ref={tagRef}
+                className="absolute left-0 right-0 px-4 font-medium text-[#FFD3AE] uppercase tracking-tight will-change-[filter]"
+                style={{
+                  fontSize: "clamp(0.6rem, 1.3vw, 4rem)",
+                  top: `calc(50% + ${TITLE_SIZE} * 0.5 + 1.25rem)`,
+                }}
+              >
+                Motion. Storytelling. Creative Leadership.
+              </p>
+            </div>
           </div>
         </div>
       </div>
