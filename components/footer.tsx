@@ -69,9 +69,9 @@ const socials: Social[] = [
   },
 ];
 
-export default function Footer() {
+export default function Footer({ id }: { id: string }) {
   return (
-    <footer className="w-full bg-[#071E23] px-6 py-12 text-white overflow-x-hidden">
+    <footer id={id} className="w-full bg-[#071E23] px-6 py-12 text-white overflow-x-hidden">
 
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-80 lg:flex-row lg:items-center lg:gap-10">
 

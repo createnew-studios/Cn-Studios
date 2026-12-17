@@ -24,18 +24,18 @@ export default function Home() {
     <main className="relative">
       <CursorGradient />
       <div className="relative z-10">
-        {/* <TopBar /> */}
         <HeroSection id="home"/>
         <VideoShowcase id="testimonials"/>
+        <AboutOwners />
+        <Footer id="contact"/>
+        {/* <TopBar /> */}
         {/* <ServiceSection id="services"/> */}
         {/* <BenefitsSection id="benefits"/> */}
         {/* <ProcessSection id="approach"/> */}
         {/* <SkillsComponent id="skills"/> */}
         {/* <ProjectsSection id="projects"/> */}
-        <AboutOwners />
-        <ContactForm id="contact"/>
+        {/* <ContactForm id="contact"/> */}
         {/* <CallToAction id="cta"/> */}
-        <Footer />
       </div>
     </main>
   );
