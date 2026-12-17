@@ -27,6 +27,7 @@ export default function Home() {
         <HeroSection id="home"/>
         <VideoShowcase id="testimonials"/>
         <AboutOwners />
+        <ContactForm />
         <Footer id="contact"/>
         {/* <TopBar /> */}
         {/* <ServiceSection id="services"/> */}
@@ -34,7 +35,6 @@ export default function Home() {
         {/* <ProcessSection id="approach"/> */}
         {/* <SkillsComponent id="skills"/> */}
         {/* <ProjectsSection id="projects"/> */}
-        {/* <ContactForm id="contact"/> */}
         {/* <CallToAction id="cta"/> */}
       </div>
     </main>
