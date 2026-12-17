@@ -65,7 +65,7 @@ export default function AboutOwners({
   details = DETAILS,
 }: AboutOwnersProps) {
   return (
-    <div className="min-h-screen bg-[#071E23] text-[#F4EFE6]">
+    <div className="bg-[#071E23] text-[#F4EFE6]">
       <main className="mx-auto grid max-w-[1500px] grid-cols-1 gap-12 px-6 py-[60px] font-sans lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start lg:px-[50px] lg:pt-[100px]">
 
         {/* About Section */}
@@ -89,7 +89,7 @@ export default function AboutOwners({
         {/* Owners Section */}
         <section
           aria-label="Owners"
-          className="mt-12 flex flex-wrap justify-center gap-6 lg:mt-24 lg:flex-nowrap"
+          className="flex flex-wrap justify-center gap-6 lg:flex-nowrap"
         >
           {owners.map((o) => (
             <article
