@@ -60,7 +60,7 @@ export default function TopBar() {
   return (
     <header className="fixed top-0 left-0 w-full z-50 px-4 md:px-8 pt-4">
 
-      <nav className="relative max-w-7xl mx-auto flex items-center justify-between px-5 md:px-7 py-4 rounded-2xl border border-[#A9C0BB]/15 bg-[#071E23]/90 backdrop-blur-xl">
+      <nav className="relative max-w-7xl mx-auto flex items-center justify-between px-5 md:px-7 py-0 rounded-2xl border border-[#A9C0BB]/15 bg-[#071E23]/50 backdrop-blur-lg">
 
         {/* Logo */}
         <button
@@ -69,12 +69,12 @@ export default function TopBar() {
           aria-label="Go to homepage"
         >
           <Image
-            src="/CnLogo.png"
+            src="/CnLogo1.png"
             alt="Logo"
             width={160}
             height={60}
             priority
-            className="h-8 w-auto md:h-10 object-contain"
+            className="h-20 w-auto md:h-20"
           />
         </button>
 

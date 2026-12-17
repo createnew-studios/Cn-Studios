@@ -153,7 +153,7 @@ export default function KaciSmithHero({ id }: HeroProps) {
             >
               <h1
                 ref={titleRef}
-                className="whitespace-nowrap font-medium uppercase leading-none tracking-[-0.045em] will-change-[filter]"
+                className="whitespace-nowrap font-medium uppercase leading-none tracking-[-0.045em] will-change-[filter] underline-offset-4 underline decoration-[#FFD3AE]/50 decoration-2 md:tracking-[-0.06em]"
                 style={{ fontSize: "clamp(2rem, 8vw, 10rem)" }}
               >
                 Create New
@@ -166,7 +166,7 @@ export default function KaciSmithHero({ id }: HeroProps) {
                   top: `calc(50% + ${TITLE_SIZE} * 0.5 + 1.25rem)`,
                 }}
               >
-                Motion. Storytelling. Creative Leadership.
+                Every frame is something we've built.
               </p>
             </div>
           </div>
