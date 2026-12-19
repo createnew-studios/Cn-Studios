@@ -3,8 +3,7 @@
 
 import { useState } from "react";
 import { usePathname } from "next/navigation";
-import { Menu, X, ArrowUpRight } from "lucide-react";
-import Link from "next/link";
+import { Menu, X } from "lucide-react";
 import Image from "next/image";
 import AnimatedButton from "./animatedButton";
 
@@ -15,6 +14,9 @@ export default function TopBar() {
   const navLinks = [
     { name: "Home", href: "/#home" },
     { name: "Works", href: "/works" },
+    { name: "Testimonials", href: "/#testimonials" },
+    { name: "About", href: "/#about" },
+    { name: "FAQs", href: "/#faq" },
     { name: "Contact", href: "/#contact" },
   ];
 
@@ -31,7 +33,7 @@ export default function TopBar() {
 
     if (section) {
       window.scrollTo({
-        top: section.offsetTop - 10,
+        top: section.getBoundingClientRect().top + window.scrollY - 100,
         behavior: "smooth",
       });
 
@@ -52,6 +54,9 @@ export default function TopBar() {
       return;
     }
 
+    if (name === "Testimonials") { scrollToSection("testimonials"); return; }
+    if (name === "About") { scrollToSection("about"); return; }
+    if (name === "FAQs") { scrollToSection("faq"); return; }
     if (name === "Contact") {
       scrollToSection("contact");
     }
@@ -79,7 +84,7 @@ export default function TopBar() {
         </button>
 
         {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center gap-10 absolute left-1/2 -translate-x-1/2">
+        <div className="hidden lg:flex items-center gap-5 absolute left-1/2 -translate-x-1/2">
 
           {navLinks.map((link) => (
             <button
@@ -100,14 +105,14 @@ export default function TopBar() {
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
-          className="md:hidden text-[#F4EFE6] p-2"
+          className="lg:hidden text-[#F4EFE6] p-2"
         >
           {menuOpen ? <X size={23} /> : <Menu size={23} />}
         </button>
 
         {/* Mobile Navigation */}
         {menuOpen && (
-          <div className="absolute top-full left-0 w-full mt-3 p-5 rounded-2xl border border-[#A9C0BB]/15 bg-[#10343A] shadow-2xl md:hidden">
+          <div className="absolute top-full left-0 w-full mt-3 p-5 rounded-2xl border border-[#A9C0BB]/15 bg-[#10343A] shadow-2xl lg:hidden">
 
             <div className="flex flex-col gap-1">
 
