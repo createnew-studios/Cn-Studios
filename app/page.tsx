@@ -22,7 +22,6 @@ import AboutOwners from "@/components/aboutUs";
 export default function Home() {
   return (
     <main className="relative">
-      <CursorGradient />
       <div className="relative z-10">
         <HeroSection id="home"/>
         <VideoShowcase id="testimonials"/>
