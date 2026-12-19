@@ -41,9 +41,9 @@ const socials: Social[] = [
 
 export default function Footer({ id }: { id: string }) {
   return (
-    <footer id={id} className="w-full bg-[#071E23] px-6 py-12 text-white overflow-x-hidden">
+    <footer id={id} className="w-full bg-[#071E23] px-6 py-12 text-[#F4EFE6] overflow-x-hidden">
 
-      <div className="mx-auto flex w-full max-w-7xl flex-col gap-80 lg:flex-row lg:items-center lg:gap-10">
+      <div className="mx-auto flex w-full max-w-7xl flex-col gap-10 lg:flex-row lg:items-center lg:gap-10">
 
         {/* Brand */}
         <div className="flex flex-col items-center justify-center gap-4 border-b border-white/[0.14] pb-7 text-center sm:flex-row sm:gap-5 lg:flex-none lg:border-b-0 lg:border-r lg:pb-0 lg:pr-10">
@@ -78,7 +78,7 @@ export default function Footer({ id }: { id: string }) {
             <i className="h-px flex-1 bg-white/[0.14]" />
           </div>
 
-          <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-3">
 
             {socials.map((s) => (
               <li key={s.name}>
