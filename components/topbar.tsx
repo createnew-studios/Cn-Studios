@@ -14,7 +14,10 @@ export default function TopBar() {
 
   const navLinks = [
     { name: "Home", href: "/#home" },
-    { name: "Works", href: "/works" },
+    { name: "Work", href: "/#work" },
+    { name: "Testimonials", href: "/#testimonials" },
+    { name: "About", href: "/#about" },
+    { name: "FAQs", href: "/#faq" },
     { name: "Contact", href: "/#contact" },
   ];
 
@@ -41,9 +44,9 @@ export default function TopBar() {
 
   // Handle navigation
   const handleNavigation = (name: string) => {
-    if (name === "Works") {
+    if (name === "Work") {
       setMenuOpen(false);
-      window.location.href = "/works";
+      window.location.href = "/#work";
       return;
     }
 
@@ -52,6 +55,9 @@ export default function TopBar() {
       return;
     }
 
+    if (name === "Testimonials") { scrollToSection("testimonials"); return; }
+    if (name === "About") { scrollToSection("about"); return; }
+    if (name === "FAQs") { scrollToSection("faq"); return; }
     if (name === "Contact") {
       scrollToSection("contact");
     }
