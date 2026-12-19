@@ -5,7 +5,6 @@ import Image from "next/image";
 
 type Social = {
   name: string;
-  handle: string;
   href: string;
   bg: string;
   icon: ReactNode;
@@ -14,14 +13,12 @@ type Social = {
 const socials: Social[] = [
   {
     name: "YouTube",
-    handle: "/CreateNew",
     href: "https://youtube.com/@CreateNew",
     bg: "bg-[#e11d1d]",
     icon: <path d="M8 6.5v11l9-5.5z" />,
   },
   {
     name: "Instagram",
-    handle: "@create__new4",
     href: "https://instagram.com/create__new4",
     bg: "bg-gradient-to-tr from-[#fdc468] via-[#e1306c] to-[#6b3fd1]",
     icon: (
@@ -30,7 +27,6 @@ const socials: Social[] = [
   },
   {
     name: "LinkedIn",
-    handle: "/create-new",
     href: "https://linkedin.com/company/create-new",
     bg: "bg-[#0a66c2]",
     icon: (
@@ -39,95 +35,141 @@ const socials: Social[] = [
   },
 ];
 
+
 export default function Footer({ id }: { id: string }) {
   return (
-    <footer id={id} className="w-full bg-[#071E23] px-6 py-12 text-[#F4EFE6] overflow-x-hidden">
+    <footer
+      id={id}
+      className="relative w-full overflow-hidden text-white"
+    >
+      {/* Subtle Background Glow */}
 
-      <div className="mx-auto flex w-full max-w-7xl flex-col gap-10 lg:flex-row lg:items-center lg:gap-10">
+      <div className="relative mx-auto max-w-7xl px-6 pb-6 pt-14 sm:px-10 lg:px-12">
 
-        {/* Brand */}
-        <div className="flex flex-col items-center justify-center gap-4 border-b border-white/[0.14] pb-7 text-center sm:flex-row sm:gap-5 lg:flex-none lg:border-b-0 lg:border-r lg:pb-0 lg:pr-10">
+        {/* Main Footer */}
+        <div className="flex flex-col gap-12 lg:flex-row lg:items-center lg:justify-between">
 
-          <Image
-            src="/CnLogo1.png"
-            alt="Logo"
-            width={160}
-            height={60}
-            priority
-            className="h-20 w-auto md:h-20"
-          />
+          {/* Brand Section */}
+          <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
 
-          <span className="hidden h-[45px] w-px bg-white/[0.14] sm:block" />
+            <div className="flex items-center gap-4">
+              <Image
+                src="/CnLogo1.png"
+                alt="Create New Logo"
+                width={160}
+                height={60}
+                className="h-16 w-auto object-contain sm:h-20"
+              />
 
-          <h2 className="whitespace-nowrap text-[26px] font-extrabold tracking-tight sm:text-[30px] lg:text-[32px]">
-            Create New
-          </h2>
-        </div>
+              <span className="h-10 w-px bg-white/15" />
 
-        {/* Social Links */}
-        <nav
-          aria-label="Social profiles"
-          className="min-w-0 flex-1"
-        >
+              <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+                Create New
+                <span className="text-teal-400">.</span>
+              </h2>
+            </div>
 
-          <div className="mb-5 flex items-center justify-center gap-[18px] lg:justify-start">
-            <span className="whitespace-nowrap text-xs font-bold uppercase tracking-[0.2em] sm:text-sm sm:tracking-[0.3em]">
-              Connect with us
-            </span>
-
-            <i className="h-px flex-1 bg-white/[0.14]" />
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/50">
+              Creating digital experiences that matter.
+            </p>
           </div>
 
-          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          {/* Social Media Section */}
+          <nav
+            aria-label="Social profiles"
+            className="w-full lg:ml-auto lg:w-auto"
+          >
+            <div className="mb-5 flex items-center gap-4">
+              <span className="h-px flex-1 bg-white/10 lg:hidden" />
 
-            {socials.map((s) => (
-              <li key={s.name}>
-                <Link
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${s.name}: ${s.handle}`}
-                  className="flex items-center gap-2 rounded-xl border border-white/[0.14] bg-white/[0.035] px-2 py-2.5 transition-all duration-300 hover:-translate-y-1 hover:border-[#1fb5ad] hover:bg-[#1fb5ad]/10 focus-visible:border-[#1fb5ad] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1fb5ad]"
-                >
-                  {/* Social Icon */}
-                  <span
-                    className={`grid h-8 w-8 flex-none place-items-center rounded-full ${s.bg}`}
+              <h3 className="whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.25em] text-white/50">
+                Connect with us
+              </h3>
+
+              <span className="h-px flex-1 bg-white/10" />
+            </div>
+
+            {/* Exactly Three Social Cards */}
+            <ul className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+
+              {socials.map((s) => (
+                <li key={s.name}>
+                  <Link
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${s.name}`}
+                    className="group relative flex h-full min-w-0 flex-col gap-4 rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4 transition-all duration-300 hover:-translate-y-1 hover:border-teal-400/40 hover:bg-teal-400/[0.05] hover:shadow-[0_8px_30px_rgba(0,0,0,0.2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 lg:min-w-[150px]"
                   >
-                    <svg
-                      viewBox="0 0 24 24"
-                      aria-hidden="true"
-                      className="h-[18px] w-[18px] fill-white"
-                    >
-                      {s.icon}
-                    </svg>
-                  </span>
+                    {/* Icon and Arrow */}
+                    <div className="flex items-center justify-between gap-6">
 
-                  {/* Social Name and Handle */}
-                  <span className="flex min-w-0 flex-col gap-[3px] text-xs leading-[1.1]">
-                    <b className="truncate font-bold">
-                      {s.name}
-                    </b>
+                      <span
+                        className={`grid h-10 w-10 place-items-center rounded-xl ${s.bg} transition-transform duration-300 group-hover:scale-110`}
+                      >
+                        <svg
+                          viewBox="0 0 24 24"
+                          aria-hidden="true"
+                          className="h-5 w-5 fill-white"
+                        >
+                          {s.icon}
+                        </svg>
+                      </span>
 
-                    <small className="truncate text-[11px] text-[#c9d6d6]">
-                      {s.handle}
-                    </small>
-                  </span>
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                        className="h-4 w-4 text-white/30 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-teal-400"
+                      >
+                        <path d="M7 17 17 7M7 7h10v10" />
+                      </svg>
 
-                </Link>
-              </li>
-            ))}
+                    </div>
 
-          </ul>
-        </nav>
+                    {/* Social Details */}
+                    <div className="flex flex-col gap-1.5">
+                      <span className="text-sm font-semibold text-white/90 transition-colors group-hover:text-teal-400">
+                        {s.name}
+                      </span>
+                    </div>
+                  </Link>
+                </li>
+              ))}
+
+            </ul>
+          </nav>
+        </div>
+
+        {/* Bottom Footer */}
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 sm:flex-row">
+
+          <p className="text-xs tracking-wide text-white/40">
+            © {new Date().getFullYear()} Create New. All rights reserved.
+          </p>
+
+          <div className="flex items-center gap-2 text-xs text-white/40">
+            <span>Built with passion</span>
+
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              aria-hidden="true"
+              className="h-4 w-4 text-teal-400"
+            >
+              <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z" />
+            </svg>
+          </div>
+
+        </div>
       </div>
-
-      {/* Copyright */}
-      <div className="mx-auto mt-10 max-w-7xl border-t border-white/[0.12] pt-5 text-center">
-        <p className="text-xs text-[#A9C0BB] sm:text-sm">
-          © {new Date().getFullYear()} Create New. All rights reserved.
-        </p>
-      </div>
-
     </footer>
   );
 }
